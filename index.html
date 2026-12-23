@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادي المهندسين | Engineers Club</title>
+  <meta name="description" content="نادي المهندسين بمدينة العاشر من رمضان - طريق الأردنية. ملتقى المهندسين وأسرهم، مرافق رياضية واجتماعية وقاعات مناسبات." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri, Aref Ruqaa, Cairo, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       لوحة الألوان التحريرية الدافئة (Light & Dark Modes)
+       ========================================================= */
+    :root {
+      --bg-body: #F6EFE4;
+      --bg-alt: #ECE2D2;
+      --bg-surface: #FFFBF5;
+      --bg-glass: rgba(246, 239, 228, 0.92);
+      --text-primary: #241715;
+      --text-secondary: #5E4A44;
+      --brand-primary: #5C1D24;
+      --brand-deep: #3E1016;
+      --brand-copper: #A84A32;
+      --accent-gold: #C59B5F;
+      --border-color: rgba(36, 23, 21, 0.12);
+      --card-shadow: 0 20px 44px -22px rgba(92, 29, 36, 0.18);
+    }
+
+    html.dark {
+      --bg-body: #1A1311;
+      --bg-alt: #221916;
+      --bg-surface: #261C19;
+      --bg-glass: rgba(26, 19, 17, 0.92);
+      --text-primary: #E8DFD3;
+      --text-secondary: #C5B6A6;
+      --brand-primary: #A63641;
+      --brand-deep: #5C1D24;
+      --brand-copper: #D16D4C;
+      --accent-gold: #C59B5F;
+      --border-color: rgba(197, 155, 95, 0.22);
+      --card-shadow: 0 24px 52px -20px rgba(0, 0, 0, 0.72);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+    .font-cairo { font-family: 'Cairo', sans-serif; }
+    .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.3s ease;
+    }
+    .surface-alt { background-color: var(--bg-alt); transition: background-color 0.35s ease; }
+    .glass-nav {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-brand { color: var(--brand-primary); }
+    .text-copper { color: var(--brand-copper); }
+    .text-gold { color: var(--accent-gold); }
+
+    .bg-brand-grad { background: linear-gradient(135deg, #3E1016 0%, #5C1D24 55%, #7D2630 100%); }
+    .bg-gold-grad { background: linear-gradient(135deg, #A84A32 0%, #C59B5F 58%, #E0C08B 100%); }
+
+    /* =========================================================
+       الإنترو السينمائي الواقعي (5 ثوانٍ)
+       1. تدخل الأدوات من 4 جهات -> تستقر جنب بعض بالضبط في صف أفقي
+       2. يتم تطبيق Blur + Dim على طبقة الأدوات فقط
+       3. يظهر اسم نادي المهندسين بوضوح حاد فوق البلور مع شريط تحميل
+       ========================================================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at center, rgba(197, 155, 95, 0.14) 0%, rgba(92, 29, 36, 0.3) 45%, #1A1311 100%),
+        repeating-linear-gradient(0deg, rgba(197,155,95,0.035) 0px, rgba(197,155,95,0.035) 1px, transparent 1px, transparent 36px),
+        repeating-linear-gradient(90deg, rgba(197,155,95,0.035) 0px, rgba(197,155,95,0.035) 1px, transparent 1px, transparent 36px),
+        #1A1311;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+    }
+    #preloader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* طبقة الأدوات التي تستقبل البلور بعد الاصطفاف */
+    #toolsLayer {
+      transition: filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.85s ease;
+      will-change: filter, transform, opacity;
+    }
+    #toolsLayer.is-blurred {
+      filter: blur(8px) brightness(0.55);
+      transform: scale(0.96);
+    }
+
+    .intro-tool-card {
+      opacity: 0;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+      will-change: transform, opacity;
+    }
+
+    /* حركات الدخول من الجهات الأربع إلى مكانها النهائي جنباً إلى جنب */
+    @keyframes flyFromTop {
+      0%   { opacity: 0; transform: translate3d(0, -140px, 0) rotate(-14deg) scale(0.8); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes flyFromBottom {
+      0%   { opacity: 0; transform: translate3d(0, 140px, 0) rotate(12deg) scale(0.8); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes flyFromRight {
+      0%   { opacity: 0; transform: translate3d(140px, 0, 0) rotate(10deg) scale(0.8); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes flyFromLeft {
+      0%   { opacity: 0; transform: translate3d(-140px, 0, 0) rotate(-10deg) scale(0.8); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+
+    .enter-top    { animation: flyFromTop    1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+    .enter-bottom { animation: flyFromBottom 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+    .enter-right  { animation: flyFromRight  1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards; }
+    .enter-left   { animation: flyFromLeft   1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+
+    /* طبقة النص الحادة فوق البلور */
+    #introTextOverlay {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #introTextOverlay.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Reveal عند التمرير */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* أزرار الفلاتر */
+    .filter-btn.active {
+      background: linear-gradient(135deg, #3E1016, #5C1D24);
+      color: #F6EFE4;
+      border-color: transparent;
+    }
+    html.dark .filter-btn.active {
+      background: linear-gradient(135deg, #A84A32, #C59B5F);
+      color: #1A1311;
+    }
+
+    @keyframes pulseWa {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse { animation: pulseWa 2.4s infinite; }
+  </style>
+</head>
+<body class="overflow-hidden">
+
+  <!-- =========================================================
+       الإنترو السينمائي الواقعي (5 ثوانٍ)
+       ========================================================= -->
+  <div id="preloader" role="dialog" aria-label="جاري تحميل موقع نادي المهندسين">
+    <!-- زر تخطي خفيف -->
+    <button id="skipIntroBtn" type="button" class="absolute top-5 end-5 z-30 px-4 py-1.5 rounded-full border border-[#C59B5F]/50 text-[#F6EFE4]/85 text-xs font-bold hover:bg-[#C59B5F] hover:text-[#1A1311] transition">
+      تخطي
+    </button>
+
+    <!-- طبقة الأدوات الهندسية الواقعية: صف أفقي متجاور ومتجاوب بالكامل -->
+    <div id="toolsLayer" class="relative z-10 w-full max-w-5xl px-3 sm:px-6 flex items-center justify-center">
+      <div class="grid grid-cols-4 gap-2 sm:gap-5 md:gap-8 items-end w-full max-w-4xl">
+        
+        <!-- 1. خوذة المهندس الصفراء / الذهبية الواقعية (من فوق) -->
+        <div class="intro-tool-card enter-top flex flex-col items-center">
+          <svg class="w-full max-w-[175px] h-auto" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="helmetShell" x1="30" y1="20" x2="170" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE066"/>
+                <stop offset="42%" stop-color="#F2B705"/>
+                <stop offset="82%" stop-color="#C88A04"/>
+                <stop offset="100%" stop-color="#8A5B00"/>
+              </linearGradient>
+              <linearGradient id="helmetHighlight" x1="65" y1="26" x2="98" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="helmetBrim" x1="15" y1="108" x2="185" y2="124" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D99B06"/>
+                <stop offset="50%" stop-color="#FFCF33"/>
+                <stop offset="100%" stop-color="#9A6500"/>
+              </linearGradient>
+              <radialGradient id="groundShadow1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="100" cy="146" rx="76" ry="12" fill="url(#groundShadow1)"/>
+            <!-- جسم الخوذة -->
+            <path d="M28 106C28 60 58 26 100 26C142 26 172 60 172 106V110H28V106Z" fill="url(#helmetShell)"/>
+            <!-- العصب الأوسط البارز -->
+            <path d="M88 27C92 22 108 22 112 27L118 106H82L88 27Z" fill="#FFD23F" fill-opacity="0.45"/>
+            <path d="M99 24V104" stroke="#7A4F00" stroke-opacity="0.35" stroke-width="2"/>
+            <!-- خطوط جانبية -->
+            <path d="M62 42C56 62 52 84 52 104" stroke="#9A6500" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M138 42C144 62 148 84 148 104" stroke="#9A6500" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- لمعة انعكاس واقعية -->
+            <path d="M46 92C48 64 68 38 92 34C80 48 68 68 64 94L46 92Z" fill="url(#helmetHighlight)"/>
+            <!-- الحافة / الفايزر -->
+            <path d="M14 108C14 104 20 101 28 101H172C180 101 186 104 186 108C186 116 168 124 100 124C32 124 14 116 14 108Z" fill="url(#helmetBrim)"/>
+            <path d="M19 109C42 118 158 118 181 109" stroke="#704700" stroke-opacity="0.55" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- 2. مثلث أرسطو الأكريليك الشفاف الواقعي (من تحت) -->
+        <div class="intro-tool-card enter-bottom flex flex-col items-center">
+          <svg class="w-full max-w-[175px] h-auto" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="acrylicFill" x1="20" y1="20" x2="180" y2="150" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E6F4FA" stop-opacity="0.55"/>
+                <stop offset="45%" stop-color="#CBE4EE" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#A8C9D8" stop-opacity="0.5"/>
+              </linearGradient>
+              <linearGradient id="acrylicEdge" x1="0" y1="0" x2="200" y2="170" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                <stop offset="50%" stop-color="#9AC1D1" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="150" rx="74" ry="10" fill="#000" fill-opacity="0.38"/>
+            <!-- المثلث الخارجي -->
+            <path d="M22 138V24L178 138H22Z" fill="url(#acrylicFill)" stroke="url(#acrylicEdge)" stroke-width="3" stroke-linejoin="round"/>
+            <!-- الفراغ الداخلي -->
+            <path d="M44 122V66L121 122H44Z" fill="#1A1311" fill-opacity="0.35" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- قوس المنقلة -->
+            <path d="M36 122A42 42 0 0 1 78 80" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <!-- تدريجات الملليمتر على القاعدة -->
+            <path d="M30 138V130M38 138V133M46 138V128M54 138V133M62 138V128M70 138V133M78 138V128M86 138V133M94 138V128M102 138V133M110 138V128M118 138V133M126 138V128M134 138V133M142 138V128M150 138V133M158 138V128M166 138V133" stroke="#1E293B" stroke-width="1.4" stroke-opacity="0.8"/>
+            <!-- تدريجات الجانب الرأسي -->
+            <path d="M22 128H29M22 118H27M22 108H30M22 98H27M22 88H30M22 78H27M22 68H30M22 58H27M22 48H30" stroke="#1E293B" stroke-width="1.4" stroke-opacity="0.8"/>
+            <!-- لمعة زجاجية مائلة -->
+            <path d="M32 34L62 56L54 64L24 42L32 34Z" fill="#FFFFFF" fill-opacity="0.32"/>
+          </svg>
+        </div>
+
+        <!-- 3. مسطرة حرف T خشب داكن وألمنيوم مصقول (من اليمين) -->
+        <div class="intro-tool-card enter-right flex flex-col items-center">
+          <svg class="w-full max-w-[175px] h-auto" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="woodHead" x1="138" y1="24" x2="178" y2="144" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8B5A3C"/>
+                <stop offset="45%" stop-color="#5E3722"/>
+                <stop offset="100%" stop-color="#3B2113"/>
+              </linearGradient>
+              <linearGradient id="alumBlade" x1="18" y1="70" x2="142" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E2E8F0"/>
+                <stop offset="35%" stop-color="#FFFFFF"/>
+                <stop offset="70%" stop-color="#CBD5E1"/>
+                <stop offset="100%" stop-color="#94A3B8"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="148" rx="74" ry="10" fill="#000" fill-opacity="0.38"/>
+            <!-- شفرة الألمنيوم -->
+            <rect x="14" y="72" width="132" height="24" rx="2.5" fill="url(#alumBlade)" stroke="#475569" stroke-width="1.2"/>
+            <!-- تدريجات المسطرة الدقيقة -->
+            <path d="M22 72V80M30 72V77M38 72V82M46 72V77M54 72V82M62 72V77M70 72V82M78 72V77M86 72V82M94 72V77M102 72V82M110 72V77M118 72V82M126 72V77M134 72V80" stroke="#1E293B" stroke-width="1.3"/>
+            <path d="M22 96V91M38 96V90M54 96V90M70 96V90M86 96V90M102 96V90M118 96V90M134 96V91" stroke="#334155" stroke-width="1.1"/>
+            <!-- رأس المسطرة الخشبي -->
+            <rect x="140" y="24" width="38" height="120" rx="5" fill="url(#woodHead)" stroke="#24130A" stroke-width="1.6"/>
+            <!-- عروق خشبية خفيفة -->
+            <path d="M148 30V138M159 28V140M170 32V136" stroke="#2D180C" stroke-opacity="0.35" stroke-width="1.2"/>
+            <!-- مسامير التثبيت المعدنية -->
+            <circle cx="152" cy="79" r="3" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
+            <circle cx="166" cy="79" r="3" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
+            <circle cx="159" cy="89" r="3" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
+          </svg>
+        </div>
+
+        <!-- 4. خريطة معمارية Blueprint واقعية بحافة ملفوفة (من الشمال) -->
+        <div class="intro-tool-card enter-left flex flex-col items-center">
+          <svg class="w-full max-w-[175px] h-auto" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bpPaper" x1="22" y1="28" x2="178" y2="138" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1D4D7A"/>
+                <stop offset="55%" stop-color="#133A5E"/>
+                <stop offset="100%" stop-color="#0D2842"/>
+              </linearGradient>
+              <linearGradient id="bpRoll" x1="158" y1="28" x2="182" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E2E8F0"/>
+                <stop offset="50%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#94A3B8"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="148" rx="76" ry="10" fill="#000" fill-opacity="0.4"/>
+            <!-- الورقة الرئيسية -->
+            <rect x="18" y="30" width="150" height="106" rx="4" fill="url(#bpPaper)" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.4"/>
+            <!-- شبكة هندسية دقيقة -->
+            <path d="M18 52H168M18 74H168M18 96H168M18 118H168M42 30V136M68 30V136M94 30V136M120 30V136M146 30V136" stroke="#60A5FA" stroke-opacity="0.18" stroke-width="0.8"/>
+            <!-- المسقط الأفقي Floor Plan -->
+            <rect x="34" y="46" width="118" height="74" stroke="#E0F2FE" stroke-width="2.2"/>
+            <path d="M84 46V120M34 84H84M114 46V92M114 92H152" stroke="#E0F2FE" stroke-width="1.8"/>
+            <!-- أقواس الأبواب المعمارية -->
+            <path d="M84 62A16 16 0 0 1 100 78" stroke="#BAE6FD" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+            <path d="M52 84A14 14 0 0 0 66 98" stroke="#BAE6FD" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+            <!-- خطوط الأبعاد -->
+            <path d="M34 39H152M34 36V42M152 36V42" stroke="#FDE68A" stroke-width="1"/>
+            <!-- الحافة الملفوفة -->
+            <rect x="162" y="26" width="18" height="114" rx="9" fill="url(#bpRoll)" stroke="#64748B" stroke-width="1"/>
+            <ellipse cx="171" cy="30" rx="5.5" ry="3.5" fill="#133A5E"/>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- النص الحاد والواضح فوق البلور + شريط التحميل (0% -> 100%) -->
+    <div id="introTextOverlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center pointer-events-none">
+      <div class="w-16 h-16 mb-4 rounded-2xl bg-brand-grad border border-[#C59B5F]/75 flex items-center justify-center shadow-2xl">
+        <span class="font-ruqaa text-[#F6EFE4] text-4xl leading-none">م</span>
+      </div>
+      <h2 class="text-4xl sm:text-6xl font-amiri font-bold text-[#F6EFE4] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+        نادي المهندسين
+      </h2>
+      <p class="font-ruqaa text-xl sm:text-3xl text-[#C59B5F] mt-1.5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+        مدينة العاشر من رمضان
+      </p>
+
+      <!-- شريط التحميل الهادئ -->
+      <div class="w-56 sm:w-72 mt-6">
+        <div class="h-1 w-full rounded-full bg-[#F6EFE4]/20 overflow-hidden backdrop-blur-sm">
+          <div id="introProgressBar" class="h-full w-0 bg-gold-grad rounded-full"></div>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-[11px] font-playfair text-[#E8DFD3]/90">
+          <span>Engineers Club</span>
+          <span id="introPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط تقدم القراءة العلوي -->
+  <div class="fixed top-0 inset-x-0 z-[70] h-1 bg-transparent pointer-events-none">
+    <div id="scrollProgress" class="h-full w-0 bg-gold-grad transition-[width] duration-75"></div>
+  </div>
+
+  <!-- =========================================================
+       شريط التنقل العلوي الثابت (Navbar)
+       ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      
+      <a href="#hero" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-brand-grad border border-[#C59B5F]/60 flex items-center justify-center shadow">
+          <span class="font-ruqaa text-[#F6EFE4] text-2xl leading-none">باسل</span>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-bold text-main" data-i18n="clubName">نادي المهندسين</div>
+          <div class="text-[11px] font-playfair italic text-gold" data-i18n="clubCity">10th of Ramadan City</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-sub">
+        <a href="#hero" class="hover:text-brand transition-colors" data-i18n="navHome">الرئيسية</a>
+        <a href="#about" class="hover:text-brand transition-colors" data-i18n="navAbout">عن النادي</a>
+        <a href="#facilities" class="hover:text-brand transition-colors" data-i18n="navFacilities">المرافق والخدمات</a>
+        <a href="#gallery" class="hover:text-brand transition-colors" data-i18n="navGallery">معرض الصور</a>
+        <a href="#contact" class="hover:text-brand transition-colors" data-i18n="navContact">الموقع والتواصل</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- مبدّل الـ 10 لغات -->
+        <div class="relative">
+          <button id="langBtn" type="button" aria-label="Change Language" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface-card text-xs font-bold text-main hover:border-[#C59B5F]">
+            <span id="langFlag">🇪🇬</span>
+            <span id="langCode">AR</span>
+          </button>
+          <div id="langMenu" class="hidden absolute top-full mt-2 end-0 w-44 rounded-2xl surface-card p-1.5 shadow-2xl z-50 max-h-72 overflow-y-auto"></div>
+        </div>
+
+        <!-- زر الوضع الليلي والنهاري -->
+        <button id="themeToggle" type="button" aria-label="Toggle Theme" class="w-10 h-10 rounded-xl surface-card flex items-center justify-center text-gold hover:border-[#C59B5F]">
+          <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- زر قائمة الموبايل -->
+        <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden w-10 h-10 rounded-xl surface-card flex items-center justify-center text-main">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden surface-card border-t px-5 py-4 space-y-2.5 text-sm font-semibold">
+      <a href="#hero" class="mobile-link block py-1.5" data-i18n="navHome">الرئيسية</a>
+      <a href="#about" class="mobile-link block py-1.5" data-i18n="navAbout">عن النادي</a>
+      <a href="#facilities" class="mobile-link block py-1.5" data-i18n="navFacilities">المرافق والخدمات</a>
+      <a href="#gallery" class="mobile-link block py-1.5" data-i18n="navGallery">معرض الصور</a>
+      <a href="#contact" class="mobile-link block py-1.5" data-i18n="navContact">الموقع والتواصل</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         القسم الرئيسي (Hero)
+         ========================================================= -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#1A1311]">
+      <!-- ضع رابط صورة النادي الرئيسية مكان الرابط التالي -->
+      <img
+        src="Screenshot 2026-12-23 161212.png"
+        alt="نادي المهندسين - مدينة العاشر من رمضان"
+        onerror="this.style.display='none'"
+        class="absolute inset-0 w-full h-full object-cover opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#1A1311] via-[#5C1D24]/70 to-[#1A1311]/85"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full">
+        <div class="max-w-3xl space-y-6 reveal">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#F6EFE4]/10 border border-[#C59B5F]/50 text-[#E0C08B] text-sm sm:text-base font-ruqaa">
+            <span data-i18n="heroBadge">أهلاً بكم في نادي المهندسين بالعاشر من رمضان</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-amiri font-bold text-[#F6EFE4] leading-[1.15]">
+            <span data-i18n="heroTitle1">نادي المهندسين</span>
+            <span class="block mt-1 font-ruqaa text-[#C59B5F]" data-i18n="heroTitle2">مدينة العاشر من رمضان</span>
+          </h1>
+
+          <p class="text-base sm:text-xl text-[#ECE2D2]/90 leading-relaxed max-w-2xl" data-i18n="heroDesc">
+            مكان بيجمع المهندسين وأسرهم في العاشر من رمضان على طريق الأردنية. قعدة مريحة وسط الخضرة، ملاعب وأنشطة للولاد، وقاعات جاهزة للمناسبات والندوات في جو عائلي هادي ومحترم.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="tel:01555809061" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gold-grad text-[#1A1311] font-bold text-sm sm:text-base shadow-lg hover:opacity-95 transition">
+              <span data-i18n="heroBtnCall">اتصل بنا: 01555809061</span>
+            </a>
+            <a href="https://wa.me/201555809061" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#25D366] text-white font-bold text-sm sm:text-base shadow-lg hover:opacity-95 transition">
+              <span data-i18n="heroBtnWhatsapp">تواصل عبر واتساب</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         عن النادي (About / Story)
+         ========================================================= -->
+    <section id="about" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 reveal">
+          <div class="rounded-3xl overflow-hidden surface-card p-2">
+            <!-- ضع رابط صورة عن النادي هنا -->
+            <img
+              src="Screenshot 2026-12-23 163622.png"
+              alt="عن نادي المهندسين"
+              class="w-full h-[320px] sm:h-[420px] object-cover rounded-2xl"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <div class="text-copper font-ruqaa text-xl" data-i18n="aboutTag">عن النادي</div>
+          <h2 class="text-3xl sm:text-4xl font-amiri font-bold text-main leading-snug" data-i18n="aboutTitle">
+            مكان قريب منك، بيجمع العائلة والرياضة وخدمة المهندسين
+          </h2>
+          <p class="text-sub text-base sm:text-lg leading-relaxed" data-i18n="aboutDesc">
+            موقعه المباشر على طريق الأردنية في أول العاشر من رمضان بيخليه قريب وسهل الوصول لأغلب مناطق المدينة. النادي بيقدّم خدمات يومية متكاملة للأعضاء وأسرهم، بداية من الجلسات العائلية والحدائق والمطاعم، لحد الملاعب وحمامات السباحة وقاعات المناسبات.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4">
+            <div class="p-3.5 sm:p-4 rounded-2xl surface-card text-center">
+              <div class="text-xl sm:text-3xl font-playfair font-bold text-brand">+5000</div>
+              <div class="text-[11px] sm:text-xs text-sub mt-1" data-i18n="stat1">عضو وأسرة</div>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-2xl surface-card text-center">
+              <div class="text-xl sm:text-3xl font-playfair font-bold text-brand">2</div>
+              <div class="text-[11px] sm:text-xs text-sub mt-1" data-i18n="stat2">فترتان يومياً</div>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-2xl surface-card text-center">
+              <div class="text-xl sm:text-3xl font-playfair font-bold text-brand">+12</div>
+              <div class="text-[11px] sm:text-xs text-sub mt-1" data-i18n="stat3">مرفق وخدمة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         المرافق والخدمات مع فلاتر تفاعلية
+         ========================================================= -->
+    <section id="facilities" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 surface-alt">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <div class="text-copper font-ruqaa text-xl mb-1" data-i18n="facTag">المرافق والخدمات</div>
+          <h2 class="text-3xl sm:text-4xl font-amiri font-bold text-main" data-i18n="facTitle">كل اللي تحتاجه أسرتك في مكان واحد</h2>
+        </div>
+
+        <!-- فلاتر الفئات -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-10 reveal">
+          <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-xs sm:text-sm font-bold surface-card" data-i18n="fltAll">الكل</button>
+          <button data-filter="social" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold surface-card" data-i18n="fltSocial">اجتماعي ورياضي</button>
+          <button data-filter="halls" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold surface-card" data-i18n="fltHalls">قاعات وخدمات</button>
+          <button data-filter="family" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold surface-card" data-i18n="fltFamily">عائلي ومناسبات</button>
+        </div>
+
+        <div id="facilitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article data-category="social" onclick="openDetailModal(this)" data-title="حمامات السباحة والملاعب" data-desc="ملاعب كرة قدم وتنس وأنشطة سباحة متابعة بمدربين وإشراف مستمر لتناسب الكبار والأطفال." class="facility-card cursor-pointer group rounded-3xl overflow-hidden surface-card hover:-translate-y-1">
+            <!-- ضع رابط صورة الملاعب وحمامات السباحة هنا -->
+            <img src="https://placehold.co/800x540/5C1D24/F6EFE4?text=%D8%AD%D9%85%D8%A7%D9%85%D8%A7%D8%AA+%D8%A7%D9%84%D8%B3%D8%A8%D8%A7%D8%AD%D8%A9+%D9%88%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%B9%D8%A8" alt="حمامات السباحة والملاعب" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="p-5">
+              <span class="text-xs font-bold text-copper" data-i18n="fltSocial">اجتماعي ورياضي</span>
+              <h3 class="text-xl font-amiri font-bold text-main mt-1" data-i18n="f1Title">حمامات السباحة والملاعب</h3>
+              <p class="text-sm text-sub mt-1.5" data-i18n="f1Desc">ملاعب مجهزة وحمامات سباحة وأكاديميات تدريب للناشئين.</p>
+            </div>
+          </article>
+
+          <article data-category="social" onclick="openDetailModal(this)" data-title="المطاعم والكافيهات" data-desc="قعدات هادية في الهواء الطلق ومناطق داخلية مريحة مع مشروبات ومأكولات متنوعة تناسب كل الأوقات." class="facility-card cursor-pointer group rounded-3xl overflow-hidden surface-card hover:-translate-y-1">
+            <!-- ضع رابط صورة المطاعم والكافيهات هنا -->
+            <img src="https://placehold.co/800x540/3E1016/E0C08B?text=%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85+%D9%88%D8%A7%D9%84%D9%83%D8%A7%D9%81%D9%8A%D9%87%D8%A7%D8%AA" alt="المطاعم والكافيهات" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="p-5">
+              <span class="text-xs font-bold text-copper" data-i18n="fltSocial">اجتماعي ورياضي</span>
+              <h3 class="text-xl font-amiri font-bold text-main mt-1" data-i18n="f2Title">المطاعم والكافيهات</h3>
+              <p class="text-sm text-sub mt-1.5" data-i18n="f2Desc">جلسات مريحة بإطلالة مباشرة على المساحات الخضراء.</p>
+            </div>
+          </article>
+
+          <article data-category="family" onclick="openDetailModal(this)" data-title="قاعات المناسبات والندوات" data-desc="قاعات مجهزة لاستقبال الأفراح، حفلات الخطوبة، الندوات الهندسية والاجتماعات العائلية أو النقابية." class="facility-card cursor-pointer group rounded-3xl overflow-hidden surface-card hover:-translate-y-1">
+            <!-- ضع رابط صورة قاعات المناسبات هنا -->
+            <img src="https://placehold.co/800x540/5C1D24/F6EFE4?text=%D9%82%D8%A7%D8%B9%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA" alt="قاعات المناسبات" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="p-5">
+              <span class="text-xs font-bold text-copper" data-i18n="fltFamily">عائلي ومناسبات</span>
+              <h3 class="text-xl font-amiri font-bold text-main mt-1" data-i18n="f3Title">قاعات المناسبات والندوات</h3>
+              <p class="text-sm text-sub mt-1.5" data-i18n="f3Desc">تجهيزات صوت وإضاءة للأفراح والاجتماعات والمحاضرات.</p>
+            </div>
+          </article>
+
+          <article data-category="family" onclick="openDetailModal(this)" data-title="الحدائق ومنطقة الأطفال" data-desc="مساحات خضراء مريحة وألعاب آمنة للأطفال قريبة من أماكن جلوس الأهالي عشان تطمن عليهم طول الوقت." class="facility-card cursor-pointer group rounded-3xl overflow-hidden surface-card hover:-translate-y-1">
+            <!-- ضع رابط صورة الحدائق ومنطقة الأطفال هنا -->
+            <img src="https://placehold.co/800x540/A84A32/F6EFE4?text=%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%A6%D9%82+%D9%88%D9%85%D9%86%D8%B7%D9%82%D8%A9+%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84" alt="الحدائق ومنطقة الأطفال" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="p-5">
+              <span class="text-xs font-bold text-copper" data-i18n="fltFamily">عائلي ومناسبات</span>
+              <h3 class="text-xl font-amiri font-bold text-main mt-1" data-i18n="f4Title">الحدائق ومنطقة الأطفال</h3>
+              <p class="text-sm text-sub mt-1.5" data-i18n="f4Desc">ألعاب آمنة ومسلية للولاد قريبة من جلسات العائلة.</p>
+            </div>
+          </article>
+
+          <article data-category="halls" onclick="openDetailModal(this)" data-title="خدمات الأعضاء والاستعلامات" data-desc="مكتب خدمة أعضاء لتسهيل الاستفسارات اليومية، تجديد الاشتراكات، وتنظيم استخدام مرافق النادي." class="facility-card cursor-pointer group rounded-3xl overflow-hidden surface-card hover:-translate-y-1">
+            <!-- ضع رابط صورة خدمات الأعضاء هنا -->
+            <img src="https://placehold.co/800x540/3E1016/F6EFE4?text=%D8%AE%D8%AF%D9%85%D8%A7%D8%AA+%D8%A7%D9%84%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1" alt="خدمات الأعضاء" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="p-5">
+              <span class="text-xs font-bold text-copper" data-i18n="fltHalls">قاعات وخدمات</span>
+              <h3 class="text-xl font-amiri font-bold text-main mt-1" data-i18n="f5Title">خدمات الأعضاء والاستعلامات</h3>
+              <p class="text-sm text-sub mt-1.5" data-i18n="f5Desc">استقبال الاستفسارات وتنظيم الخدمات في المواعيد الرسمية.</p>
+            </div>
+          </article>
+
+          <article data-category="halls" onclick="openDetailModal(this)" data-title="موقف السيارات والأمن" data-desc="أماكن انتظار مخصصة للأعضاء وتنظيم دخول وخروج على بوابات النادي على مدار ساعات العمل." class="facility-card cursor-pointer group rounded-3xl overflow-hidden surface-card hover:-translate-y-1">
+            <!-- ضع رابط صورة موقف السيارات والبوابة هنا -->
+            <img src="https://placehold.co/800x540/5C1D24/E0C08B?text=%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%A8%D8%A9+%D9%88%D9%85%D9%88%D9%82%D9%81+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA" alt="موقف السيارات والأمن" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="p-5">
+              <span class="text-xs font-bold text-copper" data-i18n="fltHalls">قاعات وخدمات</span>
+              <h3 class="text-xl font-amiri font-bold text-main mt-1" data-i18n="f6Title">موقف السيارات والأمن</h3>
+              <p class="text-sm text-sub mt-1.5" data-i18n="f6Desc">سهولة دخول وانتظار مريح للأعضاء والضيوف.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         معرض الصور (Bento Grid + Lightbox)
+         ========================================================= -->
+    <section id="gallery" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <div class="text-copper font-ruqaa text-xl mb-1" data-i18n="galTag">معرض الصور</div>
+          <h2 class="text-3xl sm:text-4xl font-amiri font-bold text-main" data-i18n="galTitle">لقطات من داخل النادي</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+          <!-- ضع رابط صورة المعرض 1 -->
+          <div onclick="openLightbox(this)" class="lg:col-span-2 lg:row-span-2 cursor-pointer rounded-3xl overflow-hidden surface-card p-1.5 group">
+            <img src="https://placehold.co/960x720/5C1D24/F6EFE4?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6+1" alt="Gallery 1" class="w-full h-64 lg:h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <!-- ضع رابط صورة المعرض 2 -->
+          <div onclick="openLightbox(this)" class="cursor-pointer rounded-3xl overflow-hidden surface-card p-1.5 group">
+            <img src="https://placehold.co/600x480/3E1016/E0C08B?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6+2" alt="Gallery 2" class="w-full h-56 object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <!-- ضع رابط صورة المعرض 3 -->
+          <div onclick="openLightbox(this)" class="cursor-pointer rounded-3xl overflow-hidden surface-card p-1.5 group">
+            <img src="https://placehold.co/600x480/C59B5F/1A1311?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6+3" alt="Gallery 3" class="w-full h-56 object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <!-- ضع رابط صورة المعرض 4 -->
+          <div onclick="openLightbox(this)" class="cursor-pointer rounded-3xl overflow-hidden surface-card p-1.5 group">
+            <img src="https://placehold.co/600x480/A84A32/F6EFE4?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6+4" alt="Gallery 4" class="w-full h-56 object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <!-- ضع رابط صورة المعرض 5 -->
+          <div onclick="openLightbox(this)" class="cursor-pointer rounded-3xl overflow-hidden surface-card p-1.5 group">
+            <img src="https://placehold.co/600x480/5C1D24/E0C08B?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6+5" alt="Gallery 5" class="w-full h-56 object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         الموقع، مواعيد العمل، والتواصل
+         ========================================================= -->
+    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 surface-alt border-t border-[var(--border-color)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <div class="text-copper font-ruqaa text-xl mb-1" data-i18n="contactTag">الموقع ومواعيد العمل</div>
+          <h2 class="text-3xl sm:text-4xl font-amiri font-bold text-main" data-i18n="contactTitle">تواصل معانا أو شرفنا بالزيارة</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-5 space-y-5 reveal">
+            <!-- العنوان -->
+            <div class="p-6 rounded-3xl surface-card space-y-3">
+              <div class="text-xs font-bold text-copper" data-i18n="addrLabel">العنوان</div>
+              <p class="font-bold text-main leading-relaxed">
+                مدينة العاشر من رمضان
+              </p>
+              <a href="https://maps.app.goo.gl/oB7krjQdqfhaT5JG8"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-grad text-[#F6EFE4] text-xs font-bold">
+                <span data-i18n="openMaps">فتح في خرائط جوجل ↗</span>
+              </a>
+            </div>
+
+            <!-- مواعيد العمل -->
+            <div class="p-6 rounded-3xl surface-card space-y-3">
+              <div class="text-xs font-bold text-copper" data-i18n="hoursLabel">مواعيد العمل</div>
+              <p class="text-sm font-bold text-main" data-i18n="hoursDays">من السبت إلى الأربعاء:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-2xl surface-alt border border-[var(--border-color)]">
+                  <div class="text-sub" data-i18n="shift1">الفترة الصباحية</div>
+                  <div class="font-bold text-brand mt-0.5" data-i18n="shift1Time">8:00 صباحاً إلى 2:30 مساءً</div>
+                </div>
+                <div class="p-3 rounded-2xl surface-alt border border-[var(--border-color)]">
+                  <div class="text-sub" data-i18n="shift2">الفترة المسائية</div>
+                  <div class="font-bold text-brand mt-0.5" data-i18n="shift2Time">5:00 مساءً إلى 8:00 مساءً</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- أرقام التواصل وفيسبوك -->
+            <div class="p-6 rounded-3xl surface-card space-y-4">
+              <div class="text-xs font-bold text-copper" data-i18n="phonesLabel">أرقام التواصل المباشر</div>
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-color)]">
+                <a href="tel:01555809061" class="font-playfair font-bold text-lg text-main hover:text-brand">01555809061</a>
+                <div class="flex items-center gap-2">
+                  <a href="tel:01555809061" class="px-3 py-1.5 rounded-lg surface-alt text-xs font-bold hover:text-brand">اتصال</a>
+                  <a href="https://wa.me/201555809061" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#25D366] text-white text-xs font-bold">واتساب</a>
+                </div>
+              </div>
+
+              <a href="https://facebook.com/share/1D11Cyfsyr/" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#1877F2] text-white font-bold text-sm hover:opacity-95 transition">
+                <span data-i18n="fbBtn">تابع صفحة النادي على فيسبوك</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- خريطة Google Maps -->
+          <div class="lg:col-span-7 reveal">
+            <div class="w-full h-full min-h-[380px] rounded-3xl overflow-hidden surface-card p-2">
+              <iframe
+                title="موقع نادي المهندسين بالعاشر من رمضان"
+                src="https://maps.app.goo.gl/oB7krjQdqfhaT5JG8"
+                class="w-full h-full min-h-[364px] rounded-2xl border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       التذييل (Footer)
+       ========================================================= -->
+  <footer class="bg-[#1A1311] text-[#E8DFD3] py-10 px-4 border-t border-[#C59B5F]/25 text-center space-y-2">
+    <p class="text-sm sm:text-base font-medium">
+      جميع الحقوق محفوظة © 2026 نادي المهندسين بالعاشر من رمضان
+    </p>
+    <p class="text-xs sm:text-sm font-playfair text-[#C5B6A6]">
+      Developed By <a href="https://baselmohamed.vercel.app" target="_blank" rel="noopener noreferrer" class="text-[#C59B5F] font-bold hover:text-[#F6EFE4] underline underline-offset-4">Basel</a>
+    </p>
+  </footer>
+
+  <!-- زر واتساب عائم يعرض الرقمين عند الضغط أو التمرير -->
+  <div class="fixed bottom-6 end-6 z-40 group">
+    <div id="waPopover" class="hidden group-hover:flex flex-col gap-2 mb-3 p-3 rounded-2xl surface-card shadow-2xl min-w-[180px]">
+      <div class="text-[11px] font-bold text-copper text-center">تواصل عبر واتساب</div>
+      <a href="https://wa.me/201555809061" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[#25D366] text-white text-xs font-playfair font-bold text-center">01555809061</a>
+    </div>
+    <button id="waToggleBtn" type="button" aria-label="WhatsApp" class="wa-pulse ms-auto w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-105 transition-transform">
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- نافذة Lightbox -->
+  <div id="lightboxModal" onclick="if(event.target===this) closeLightbox()" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-[#1A1311]/90 backdrop-blur-sm">
+    <div class="relative max-w-4xl w-full">
+      <button type="button" onclick="closeLightbox()" class="absolute -top-11 end-0 w-9 h-9 rounded-full bg-white/15 text-white hover:bg-[#C59B5F] hover:text-[#1A1311]">✕</button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-2xl border border-[#C59B5F]/40" />
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل المرفق -->
+  <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-[#1A1311]/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl surface-card p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="detailTitle" class="text-2xl font-amiri font-bold text-main"></h3>
+        <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full surface-alt">✕</button>
+      </div>
+      <p id="detailDesc" class="text-sm text-sub leading-relaxed"></p>
+      <div class="flex gap-2">
+        <a href="https://wa.me/201555809061" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-xs">واتساب: 01555809061</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 0. الإنترو السينمائي الواقعي (5 ثوانٍ)
+    // 0.0s - 1.9s: دخول الأدوات من الجهات الأربع واستقرارها جنب بعض
+    // 1.9s: تفعيل البلور على طبقة الأدوات + ظهور النص الحاد وشريط التحميل
+    // 5.0s: إخفاء الإنترو وكشف الموقع
+    // =========================================================
+    const preloader = document.getElementById('preloader');
+    const toolsLayer = document.getElementById('toolsLayer');
+    const introTextOverlay = document.getElementById('introTextOverlay');
+    const introProgressBar = document.getElementById('introProgressBar');
+    const introPercent = document.getElementById('introPercent');
+    const skipIntroBtn = document.getElementById('skipIntroBtn');
+    let introClosed = false;
+
+    function finishIntro() {
+      if (introClosed) return;
+      introClosed = true;
+      preloader.classList.add('fade-out');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => preloader.remove(), 800);
+    }
+
+    const introDuration = 5000;
+    const introStart = performance.now();
+
+    // تفعيل البلور وإظهار النص الحاد بعد اصطفاف الأدوات
+    setTimeout(() => {
+      if (introClosed) return;
+      toolsLayer.classList.add('is-blurred');
+      introTextOverlay.classList.add('is-visible');
+    }, 1850);
+
+    function tickIntro(now) {
+      if (introClosed) return;
+      const pct = Math.min(100, Math.round(((now - introStart) / introDuration) * 100));
+      introProgressBar.style.width = `${pct}%`;
+      introPercent.textContent = `${pct}%`;
+      if (pct < 100) {
+        requestAnimationFrame(tickIntro);
+      } else {
+        finishIntro();
+      }
+    }
+    requestAnimationFrame(tickIntro);
+    skipIntroBtn.addEventListener('click', finishIntro);
+
+    // 1. شريط تقدم القراءة
+    const progressEl = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = total > 0 ? `${(window.scrollY / total) * 100}%` : '0%';
+    }, { passive: true });
+
+    // 2. الوضع الليلي والنهاري
+    const htmlEl = document.documentElement;
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    function applyTheme(mode) {
+      const dark = mode === 'dark';
+      htmlEl.classList.toggle('dark', dark);
+      sunIcon.classList.toggle('hidden', !dark);
+      moonIcon.classList.toggle('hidden', dark);
+      localStorage.setItem('eng-club-theme', mode);
+    }
+    applyTheme(localStorage.getItem('eng-club-theme') || 'light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    // 3. قائمة الموبايل وزر الواتساب العائم
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const waPopover = document.getElementById('waPopover');
+    document.getElementById('waToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      waPopover.classList.toggle('hidden');
+      waPopover.classList.toggle('flex');
+    });
+
+    // 4. فلاتر المرافق
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const facCards = document.querySelectorAll('.facility-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const flt = btn.dataset.filter;
+        facCards.forEach(c => {
+          c.style.display = (flt === 'all' || c.dataset.category === flt) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 5. نوافذ Lightbox وتفاصيل المرافق
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      if (!img) return;
+      lightboxImg.src = img.src;
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    }
+
+    const detailModal = document.getElementById('detailModal');
+    function openDetailModal(el) {
+      document.getElementById('detailTitle').textContent = el.dataset.title || '';
+      document.getElementById('detailDesc').textContent = el.dataset.desc || '';
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    }
+    function closeDetailModal() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+    }
+
+    // 6. إظهار العناصر عند التمرير
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // 7. نظام الـ 10 لغات مع RTL / LTR تلقائي
+    const languages = [
+      { code: 'ar', name: 'العربية', flag: '🇪🇬', dir: 'rtl' },
+      { code: 'en', name: 'English', flag: '🇬🇧', dir: 'ltr' },
+      { code: 'fr', name: 'Français', flag: '🇫🇷', dir: 'ltr' },
+      { code: 'de', name: 'Deutsch', flag: '🇩🇪', dir: 'ltr' },
+      { code: 'es', name: 'Español', flag: '🇪🇸', dir: 'ltr' },
+      { code: 'it', name: 'Italiano', flag: '🇮🇹', dir: 'ltr' },
+      { code: 'tr', name: 'Türkçe', flag: '🇹🇷', dir: 'ltr' },
+      { code: 'ru', name: 'Русский', flag: '🇷🇺', dir: 'ltr' },
+      { code: 'zh', name: '中文', flag: '🇨🇳', dir: 'ltr' },
+      { code: 'ja', name: '日本語', flag: '🇯🇵', dir: 'ltr' }
+    ];
+
+    const dict = {
+      ar: { clubName: 'نادي المهندسين', clubCity: '10th of Ramadan City', navHome: 'الرئيسية', navAbout: 'عن النادي', navFacilities: 'المرافق والخدمات', navGallery: 'معرض الصور', navContact: 'الموقع والتواصل', heroBadge: 'أهلاً بكم في بيت المهندسين بالعاشر من رمضان', heroTitle1: 'نادي المهندسين', heroTitle2: 'مدينة العاشر من رمضان', heroDesc: 'مكان بيجمع المهندسين وأسرهم في العاشر من رمضان على طريق الأردنية. قعدة مريحة وسط الخضرة، ملاعب وأنشطة للولاد، وقاعات جاهزة للمناسبات والندوات في جو عائلي هادي ومحترم.', heroBtnCall: 'اتصل بنا: 01555809061', heroBtnWhatsapp: 'تواصل عبر واتساب', aboutTag: 'عن النادي', aboutTitle: 'مكان قريب منك، بيجمع العائلة والرياضة وخدمة المهندسين', aboutDesc: 'موقعه المباشر على طريق الأردنية في أول العاشر من رمضان بيخليه قريب وسهل الوصول لأغلب مناطق المدينة. النادي بيقدّم خدمات يومية متكاملة للأعضاء وأسرهم.', stat1: 'عضو وأسرة', stat2: 'فترتان يومياً', stat3: 'مرفق وخدمة', facTag: 'المرافق والخدمات', facTitle: 'كل اللي تحتاجه أسرتك في مكان واحد', fltAll: 'الكل', fltSocial: 'اجتماعي ورياضي', fltHalls: 'قاعات وخدمات', fltFamily: 'عائلي ومناسبات', f1Title: 'حمامات السباحة والملاعب', f1Desc: 'ملاعب مجهزة وحمامات سباحة وأكاديميات تدريب للناشئين.', f2Title: 'المطاعم والكافيهات', f2Desc: 'جلسات مريحة بإطلالة مباشرة على المساحات الخضراء.', f3Title: 'قاعات المناسبات والندوات', f3Desc: 'تجهيزات صوت وإضاءة للأفراح والاجتماعات والمحاضرات.', f4Title: 'الحدائق ومنطقة الأطفال', f4Desc: 'ألعاب آمنة ومسلية للولاد قريبة من جلسات العائلة.', f5Title: 'خدمات الأعضاء والاستعلامات', f5Desc: 'استقبال الاستفسارات وتنظيم الخدمات في المواعيد الرسمية.', f6Title: 'موقف السيارات والأمن', f6Desc: 'سهولة دخول وانتظار مريح للأعضاء والضيوف.', galTag: 'معرض الصور', galTitle: 'لقطات من داخل النادي', contactTag: 'الموقع ومواعيد العمل', contactTitle: 'تواصل معانا أو شرفنا بالزيارة', addrLabel: 'العنوان', openMaps: 'فتح في خرائط جوجل ↗', hoursLabel: 'مواعيد العمل', hoursDays: 'من السبت إلى الأربعاء:', shift1: 'الفترة الصباحية', shift1Time: '8:00 صباحاً إلى 2:30 مساءً', shift2: 'الفترة المسائية', shift2Time: '5:00 مساءً إلى 8:00 مساءً', phonesLabel: 'أرقام التواصل المباشر', fbBtn: 'تابع صفحة النادي على فيسبوك' },
+      en: { clubName: 'Engineers Club', clubCity: '10th of Ramadan City', navHome: 'Home', navAbout: 'About', navFacilities: 'Facilities', navGallery: 'Gallery', navContact: 'Location & Contact', heroBadge: 'Welcome to Engineers Club, 10th of Ramadan', heroTitle1: 'Engineers Club', heroTitle2: '10th of Ramadan City', heroDesc: 'A welcoming social and sports club on Al-Urduniya Road for engineers and their families, featuring green spaces, courts, and event halls.', heroBtnCall: 'Call Us: 01555809061', heroBtnWhatsapp: 'WhatsApp Us', aboutTag: 'About Us', aboutTitle: 'A Space for Family, Sports & Services', aboutDesc: 'Located directly on Al-Urduniya Road in 10th of Ramadan City, offering daily services, dining, pools, and event spaces for members.', stat1: 'Members & Families', stat2: 'Daily Shifts', stat3: 'Facilities', facTag: 'Facilities & Services', facTitle: 'Everything Your Family Needs', fltAll: 'All', fltSocial: 'Social & Sports', fltHalls: 'Halls & Services', fltFamily: 'Family & Events', f1Title: 'Pools & Courts', f1Desc: 'Equipped courts, swimming pools, and youth training.', f2Title: 'Restaurants & Cafes', f2Desc: 'Relaxed seating overlooking green gardens.', f3Title: 'Event & Seminar Halls', f3Desc: 'Equipped halls for weddings, meetings, and talks.', f4Title: 'Gardens & Kids Area', f4Desc: 'Safe play area close to family seating.', f5Title: 'Member Services', f5Desc: 'Daily inquiries and services during working hours.', f6Title: 'Parking & Security', f6Desc: 'Easy access and parking for members and guests.', galTag: 'Gallery', galTitle: 'Inside the Club', contactTag: 'Location & Hours', contactTitle: 'Visit or Contact Us', addrLabel: 'Address', openMaps: 'Open in Google Maps ↗', hoursLabel: 'Working Hours', hoursDays: 'Saturday to Wednesday:', shift1: 'Morning Shift', shift1Time: '8:00 AM – 2:30 PM', shift2: 'Evening Shift', shift2Time: '5:00 PM – 8:00 PM', phonesLabel: 'Direct Phone Numbers', fbBtn: 'Follow Us on Facebook' },
+      fr: { clubName: 'Club des Ingénieurs', navHome: 'Accueil', navAbout: 'À propos', navFacilities: 'Services', navGallery: 'Galerie', navContact: 'Contact', heroTitle1: 'Club des Ingénieurs', heroTitle2: '10 de Ramadan', heroBtnCall: 'Appeler: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: 'Tout', fltSocial: 'Social & Sport', fltHalls: 'Salles & Services', fltFamily: 'Famille & Événements', contactTitle: 'Nous contacter', hoursDays: 'Samedi au Mercredi:' },
+      de: { clubName: 'Ingenieurclub', navHome: 'Start', navAbout: 'Über uns', navFacilities: 'Anlagen', navGallery: 'Galerie', navContact: 'Kontakt', heroTitle1: 'Ingenieurclub', heroTitle2: '10. Ramadan-Stadt', heroBtnCall: 'Anrufen: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: 'Alle', fltSocial: 'Sozial & Sport', fltHalls: 'Säle & Service', fltFamily: 'Familie & Events', contactTitle: 'Kontakt', hoursDays: 'Samstag bis Mittwoch:' },
+      es: { clubName: 'Club de Ingenieros', navHome: 'Inicio', navAbout: 'Nosotros', navFacilities: 'Servicios', navGallery: 'Galería', navContact: 'Contacto', heroTitle1: 'Club de Ingenieros', heroTitle2: '10 de Ramadán', heroBtnCall: 'Llamar: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: 'Todo', fltSocial: 'Social y Deporte', fltHalls: 'Salones y Servicios', fltFamily: 'Familia y Eventos', contactTitle: 'Contáctanos', hoursDays: 'Sábado a Miércoles:' },
+      it: { clubName: 'Club Ingegneri', navHome: 'Home', navAbout: 'Chi siamo', navFacilities: 'Servizi', navGallery: 'Galleria', navContact: 'Contatti', heroTitle1: 'Club Ingegneri', heroTitle2: '10 Ramadan', heroBtnCall: 'Chiama: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: 'Tutto', fltSocial: 'Sociale e Sport', fltHalls: 'Sale e Servizi', fltFamily: 'Famiglia ed Eventi', contactTitle: 'Contattaci', hoursDays: 'Sabato a Mercoledì:' },
+      tr: { clubName: 'Mühendisler Kulübü', navHome: 'Ana Sayfa', navAbout: 'Hakkında', navFacilities: 'Tesisler', navGallery: 'Galeri', navContact: 'İletişim', heroTitle1: 'Mühendisler Kulübü', heroTitle2: '10 Ramazan', heroBtnCall: 'Ara: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: 'Tümü', fltSocial: 'Sosyal ve Spor', fltHalls: 'Salonlar ve Hizmetler', fltFamily: 'Aile ve Etkinlikler', contactTitle: 'İletişim', hoursDays: 'Cumartesi - Çarşamba:' },
+      ru: { clubName: 'Клуб Инженеров', navHome: 'Главная', navAbout: 'О клубе', navFacilities: 'Услуги', navGallery: 'Галерея', navContact: 'Контакты', heroTitle1: 'Клуб Инженеров', heroTitle2: '10 Рамадана', heroBtnCall: 'Позвонить: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: 'Все', fltSocial: 'Досуг и спорт', fltHalls: 'Залы и сервис', fltFamily: 'Семья и события', contactTitle: 'Контакты', hoursDays: 'Суббота – Среда:' },
+      zh: { clubName: '工程师俱乐部', navHome: '首页', navAbout: '关于', navFacilities: '设施', navGallery: '图库', navContact: '联系', heroTitle1: '工程师俱乐部', heroTitle2: '斋月十日城', heroBtnCall: '致电: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: '全部', fltSocial: '社交与运动', fltHalls: '大厅与服务', fltFamily: '家庭与活动', contactTitle: '联系我们', hoursDays: '周六至周三：' },
+      ja: { clubName: 'エンジニアズクラブ', navHome: 'ホーム', navAbout: '概要', navFacilities: '施設', navGallery: '写真', navContact: '連絡先', heroTitle1: 'エンジニアズクラブ', heroTitle2: 'ラマダン10日市', heroBtnCall: '電話: 01555809061', heroBtnWhatsapp: 'WhatsApp', fltAll: 'すべて', fltSocial: '交流・スポーツ', fltHalls: 'ホール・サービス', fltFamily: '家族・イベント', contactTitle: 'お問い合わせ', hoursDays: '土〜水：' }
+    };
+
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    languages.forEach(l => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-main hover:bg-[#C59B5F]/20 text-start';
+      b.innerHTML = `<span>${l.flag}</span><span>${l.name}</span>`;
+      b.onclick = () => { setLang(l.code); langMenu.classList.add('hidden'); };
+      langMenu.appendChild(b);
+    });
+    langBtn.onclick = (e) => { e.stopPropagation(); langMenu.classList.toggle('hidden'); };
+    document.addEventListener('click', () => langMenu.classList.add('hidden'));
+
+    function setLang(code) {
+      const l = languages.find(x => x.code === code) || languages[0];
+      const d = dict[l.code] || dict.ar;
+      htmlEl.lang = l.code;
+      htmlEl.dir = l.dir;
+      document.getElementById('langFlag').textContent = l.flag;
+      document.getElementById('langCode').textContent = l.code.toUpperCase();
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+      localStorage.setItem('eng-club-lang', l.code);
+    }
+    setLang(localStorage.getItem('eng-club-lang') || 'ar');
+  </script>
+</body>
+</html>
